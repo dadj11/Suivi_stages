@@ -1,0 +1,17 @@
+{% extends "stages/base.html" %}
+
+{% block title %}Création d'une offre de stage{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h1> Nouvelle offre</h1>
+  
+  <form method="post">
+    {% csrf_token %}
+
+    {{form}}
+
+    <button type="submit">Publier l'offre</button>
+  </form>
+</div>
+{% endblock %}

@@ -25,6 +25,9 @@ SECRET_KEY = 'django-insecure-%i-6v*kt8mg6vsine*oipzeeg0!c@#j1+of@%v=0bd=5luv%pk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+LOGIN_REDIRECT_URL = "stages:liste_offres"
+LOGOUT_REDIRECT_URL = "stages:liste_offres"
+
 ALLOWED_HOSTS = []
 
 

@@ -14,6 +14,7 @@
             <thead>
                 <tr>
                     <th>Nom de l'entreprise</th>
+                    <th>Secteur</th>
                     <th>Ville</th>
                 </tr>
             </thead>
@@ -25,17 +26,26 @@
                                 <strong>{{ entreprise.nom }}</strong>
                             </a>
                         </td>
+                         <td>
+                            <span class="badge-places">{{ entreprise.secteur }}</span>
+                        </td>
                         <td>
                             <span class="ville-badge">{{ entreprise.ville }}</span>
+                              <a href="{% url 'stages:publier_offre' entreprise.pk %}">
+                              New offre
+                            </a>
                         </td>
+                     
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 {% else %}
+
     <div class="empty-state">
         <p>Aucune entreprise enregistrée pour le moment.</p>
     </div>
+    
 {% endif %}
 {% endblock %}

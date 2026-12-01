@@ -18,5 +18,27 @@
             <li>Aucune compétence précisée.</li>
         {% endfor %}
     </ul>
+    <h2>
+        Candidatures
+    </h2>
+       <ul>
+        {% for candidature in offre.candidatures.all %}
+            <li >{{ candidature.date_depot }}  {{candidature.etudiant.nom}} {{candidature.etudiant.prenom}}    {{candidature.statut}}
+        {%if candidature.statut == "EN ATTANTE" %}
+                <div> 
+            <form  method="POST" action="{% url 'stages:changer_status' candidature.pk %}" > 
+                 {%csrf_token%} 
+                 <button name="status" value="reffuser">Refuser</button>
+
+                 <button name="status" value="accepter">Accepter</button>
+                </form>
+            </div>
+            {%endif%}
+        </li>
+        {% empty %}
+            <li>Aucune compétence précisée.</li>
+        {% endfor %}
+    </ul>
+    
 </article>
 {% endblock %}

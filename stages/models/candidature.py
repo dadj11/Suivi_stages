@@ -5,8 +5,8 @@ from .etudiant import Etudiant
 
 
 class Candidature(models.Model):
-    date_depot = models.DateField(auto_now_add=True)
-    statut = models.CharField(max_length=50)
+    date_depot = models.DateField()
+    statut = models.CharField(max_length=50 ,default='EN ATTANTE')
 
     stage = models.ForeignKey(
         Stage,

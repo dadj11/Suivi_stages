@@ -9,8 +9,24 @@
 </head>
 <body>
     <nav aria-label="Navigation principale">
+            <div>
+                Suivis stage - IFNTI
+            </div>
+        <div>
         <a href="{% url 'stages:liste_offres' %}">Offres</a>
-        <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a>
+        <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a> 
+        <div>
+            {% if user.is_authenticated %}
+              <form method="POST" action="{% url 'logout'%}">
+                {% csrf_token %}
+                  <button> Logout</button>
+              </form>
+                 {% comment %} <a href="/comptes/logout">Logout</a> {% endcomment %}
+            {%else%}
+            <a href="/comptes/login">Login</a>
+            {% endif %}
+        </div>
+        </div>
     </nav>
 
     {% block content %}
