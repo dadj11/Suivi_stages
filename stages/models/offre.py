@@ -14,7 +14,7 @@ class Offre(models.Model):
         "Competence", related_name="offres", blank=True
     )
     def clean(self):
-        if self.date_debut >= self.date_fin:
+        if self.date_debut and self.date_fin and self.date_debut >= self.date_fin:
             raise ValidationError(
                 {"date_debut":"le l'offre doit avoire une date de debut inferieur a la date de fin ",
                  "date_fin":"le l'offre doit avoire une date de fin superieur a la date de debut"}

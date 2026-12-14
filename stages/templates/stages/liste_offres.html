@@ -6,7 +6,11 @@
 <div class="page-header">
     <h1>Toutes les offres</h1>
     <p class="subtitle">Liste complète des opportunités de stage disponibles.</p>
-    <a href= ""> <button> New</button></a>
+    {% if user.is_authenticated and user.tuteurentreprise %}
+        <a href="{% url 'stages:publier_offre' %}">
+            <button type="button">Nouvelle offre</button>
+        </a>
+    {% endif %}
 </div>
 
 {% if offres %}

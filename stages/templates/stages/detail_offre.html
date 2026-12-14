@@ -3,6 +3,13 @@
 {% block content %}
 <article>
     <h1>{{ offre.titre }}</h1>
+    <div class="offer-actions">
+        {% if perms.stages.add_candidature %}
+            <a class="btn btn-primary" href="{% url 'stages:candidate' offre.pk %}">Candidater</a>
+        {% elif not user.is_authenticated %}
+            <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'stages:candidate' offre.pk %}">Se connecter pour candidater</a>
+        {% endif %}
+    </div>
     <p>Entreprise: <a href="{% url 'stages:detail_entreprise' offre.entreprise.pk %}">{{ offre.entreprise.nom }}</a></p>
     {% if offre.date_debut or offre.date_fin %}
         <p>Dates: {{ offre.date_debut|default:"À définir" }} – {{ offre.date_fin|default:"À définir" }}</p>

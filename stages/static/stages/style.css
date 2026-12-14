@@ -173,6 +173,35 @@ article li {
     text-align: center;
 }
 
+/* Boutons d'action */
+.offer-actions {
+    margin-bottom: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--primary-hover);
+    text-decoration: none;
+    color: #ffffff;
+}
+
 /* Badges & Tags */
 .badge-places {
     display: inline-block;

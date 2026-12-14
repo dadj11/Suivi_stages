@@ -1,7 +1,9 @@
 from django.shortcuts import get_object_or_404, render
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
+from django.core.exceptions import PermissionDenied
+from django.contrib.auth.decorators import login_required
 from ..forms import OffreForm
-from ..models import Offre,Entreprise,Competence
+from ..models import Offre,Competence,TuteurEntreprise
 from django.shortcuts import redirect
 
 
@@ -20,11 +22,14 @@ def detail_offre(request, pk):
     )
     return render(request, "stages/detail_offre.html", {"offre": offre})
 
-def publier_offre(request: HttpRequest,entreprise_pk)->HttpResponse:
-    
-    entreprise =get_object_or_404(
-        Entreprise,pk=entreprise_pk
-    )
+@login_required
+def publier_offre(request: HttpRequest)->HttpResponse:
+    tuteur = TuteurEntreprise.objects.select_related("entreprise").filter(
+        user=request.user
+    ).first()
+    if tuteur is None:
+        raise PermissionDenied
+    entreprise = tuteur.entreprise
     competences =Competence.objects.all()
     if request.method=="POST":
         form=OffreForm(request.POST)
