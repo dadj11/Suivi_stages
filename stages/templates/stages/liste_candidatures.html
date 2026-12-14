@@ -1,0 +1,55 @@
+{% extends "stages/base.html" %}
+
+{% block title %}Candidatures{% endblock %}
+
+{% block content %}
+
+<div>
+
+{% if candidatures %}
+    <div class="table-container">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th>Nom de l'etudiant</th>
+                    <th>Offre</th>
+                    <th>Date de depot</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidature in candidatures %}
+                    <tr>
+                        <td class="col-titre">
+                            
+                              <span  class="badge-places"> <strong>{{ candidature.etudiant.nom }} {{candidature.etudiant.prenom}}</strong></span>
+                              
+                          
+                        </td>
+                         <td>
+                            <a href="{% url 'stages:detail_offre' candidature.offre.pk %}">
+                            <span class="badge-places">{{ candidature.offre.titre }}</span>
+                              </a>
+                        </td>
+                        <td>
+                            <span class="ville-badge">{{ candidature.date_depot }}</span>
+                           
+                        </td>
+                     
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+
+    <div class="empty-state">
+        <p>Aucune candidature enregistrée pour le moment.</p>
+    </div>
+    
+{% endif %}
+
+
+
+    
+</div>
+{%endblock%}

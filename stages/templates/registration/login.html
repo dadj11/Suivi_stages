@@ -1,0 +1,25 @@
+{% extends "stages/base.html" %}
+
+{% block title %}Candidatures{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Login</h1>
+    <div>
+        <form method="POST">
+            {% csrf_token %}
+            {% comment %} <div>
+                <label for="email">Email :</label>
+                <input id="email" type="email">
+            </div>
+           
+           <div>
+                <label for="password">Password :</label>
+                <input id="password" type="password"> 
+            </div> {% endcomment %}
+            {{form}}
+            <button > login</button>
+        </form>
+    </div>
+</div>
+{%endblock%}

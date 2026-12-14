@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'stages/style.css' %}">
+</head>
+<body>
+    <nav aria-label="Navigation principale">
+            <div>
+                Suivis stage - IFNTI
+            </div>
+        <div>
+        <a href="{% url 'stages:liste_offres' %}">Offres</a>
+        <a href="{% url 'stages:liste_entreprises' %}">Entreprises</a> 
+        {% if user.is_authenticated and user.tuteurentreprise %}
+            <a href="{% url 'stages:publier_offre' %}">Nouvelle offre</a>
+        {% endif %}
+        <div>
+            {% if user.is_authenticated %}
+              <form method="POST" action="{% url 'logout'%}">
+                {% csrf_token %}
+                  <button> Logout</button>
+              </form>
+                 {% comment %} <a href="/comptes/logout">Logout</a> {% endcomment %}
+            {%else%}
+            <a href="/comptes/login">Login</a>
+            {% endif %}
+        </div>
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
