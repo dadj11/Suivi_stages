@@ -11,6 +11,7 @@ from .models import (
     Offre,
     Stage,
     Candidature,
+    Convention
 )
 
 
@@ -59,3 +60,7 @@ class StageAdmin(admin.ModelAdmin):
 class CandidatureAdmin(admin.ModelAdmin):
     list_display = ['etudiant', 'statut', 'date_depot', 'offre', 'stage']
     list_filter = ['statut', 'date_depot']
+@admin.register(Convention)
+class ConventionAdmin(admin.ModelAdmin):
+    list_display = ['numero', 'date_signature', 'etudiant', 'entreprise', 'tuteur_entreprise', 'enseignant_referent', 'stage']
+    search_fields = ['numero', 'etudiant__nom', 'etudiant__prenom', 'entreprise__nom']

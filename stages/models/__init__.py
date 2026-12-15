@@ -7,3 +7,4 @@ from .competence import Competence
 from .offre import Offre
 from .stage import Stage
 from .candidature import Candidature
+from .convention import Convention
