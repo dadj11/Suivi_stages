@@ -2,6 +2,7 @@ from django import forms
 from .models import Offre,Candidature
 
 class OffreForm(forms.ModelForm):
+    template_name="stages/formulaires/formulaire.html"
 
     class Meta:
         model=Offre
